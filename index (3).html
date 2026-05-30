@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Corner - Premium Furniture Store</title>
+
+    <!-- ===== FAVICON: Inline SVG Logo as favicon via data URI ===== -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23A5856F'/%3E%3Crect x='8' y='28' width='48' height='12' rx='6' fill='%23F2F0EA'/%3E%3Crect x='12' y='38' width='10' height='10' rx='2' fill='%23F2F0EA'/%3E%3Crect x='42' y='38' width='10' height='10' rx='2' fill='%23F2F0EA'/%3E%3Crect x='10' y='20' width='44' height='10' rx='5' fill='%23d4b896'/%3E%3C/svg%3E">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== CSS VARIABLES & COLOR PALETTE (from PDF spec) ===== */
+        :root {
+            --mocha-mousse: #A5856F;       /* Primary — Stability */
+            --mocha-dark:   #8a6a57;       /* Deeper mocha for hover/borders */
+            --mocha-light:  #c4a48e;       /* Lighter mocha */
+            --mocha-pale:   #e8d5c7;       /* Very light mocha tint */
+            --ethereal-blue: #A0D4E0;      /* Trust accent */
+            --ethereal-dark: #7bbccc;
+            --moonlit-grey: #F2F0EA;       /* Text & bg light — Refinement */
+            --moonlit-mid:  #dedad2;       /* Mid moonlit */
+            --dark-bg:      #2c201a;       /* Deep dark footer/accents */
+            --text-dark:    #1e140f;       /* Body text */
+            --text-mid:     #5c4133;       /* Subtext */
+            --border-color: #d5c9bf;
+            --success:      #6a9c7e;
+            --error:        #c0392b;
+            --shadow-warm:  rgba(165,133,111,0.18);
+        }
+
+        /* ===== RESET & GLOBAL ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-dark);
+            /* PRIMARY BACKGROUND: Mocha Mousse-toned, not white */
+            background-color: #f0ebe5;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            /* Header: Mocha Mousse background instead of white */
+            background: var(--mocha-mousse);
+            box-shadow: 0 2px 16px rgba(44,32,26,0.18);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            height: 70px;
+        }
+
+        /* ===== LOGO (SVG-based, no emoji) ===== */
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--moonlit-grey);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+        }
+
+        /* Inline SVG logo mark — drawn sofa icon, no emoji */
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav-right {
+            display: flex;
+            gap: 0.25rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--moonlit-grey);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            padding: 0.5rem 0.85rem;
+            border-radius: 6px;
+            transition: all 0.25s ease;
+            letter-spacing: 0.01em;
+        }
+
+        nav a:hover {
+            background: rgba(242,240,234,0.18);
+            color: white;
+        }
+
+        .cart-link {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(242,240,234,0.15);
+            border: 1px solid rgba(242,240,234,0.3);
+            border-radius: 8px;
+            padding: 0.4rem 0.85rem !important;
+        }
+
+        .cart-badge {
+            background: var(--ethereal-blue);
+            color: var(--text-dark);
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* ===== HAMBURGER (mobile) ===== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--moonlit-grey);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+
+            .nav-right {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0; right: 0;
+                background: var(--mocha-mousse);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0.5rem;
+                box-shadow: 0 8px 24px rgba(44,32,26,0.2);
+            }
+
+            .nav-right.open { display: flex; }
+
+            nav a { width: 100%; }
+        }
+
+        /* ===== MAIN LAYOUT ===== */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: calc(100vh - 350px);
+        }
+
+        @media (max-width: 768px) {
+            main { padding: 1rem; }
+        }
+
+        /* ===== PAGES ===== */
+        .page {
+            display: none;
+            animation: fadeUp 0.35s ease;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-dark);
+        }
+
+        h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 1rem; }
+        h2 { font-size: clamp(1.4rem, 3.5vw, 2.2rem); margin-bottom: 1.25rem; }
+        h3 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+
+        p { margin-bottom: 1rem; font-size: 1rem; line-height: 1.8; color: var(--text-mid); }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            /*
+             * HERO: Blends Ethereal Blue + Mocha Mousse + Moonlit Grey as per PDF spec
+             * A warm gradient atmosphere rather than white
+             */
+            background: linear-gradient(135deg,
+                var(--ethereal-blue) 0%,
+                #c9e8f0 25%,
+                var(--mocha-pale) 60%,
+                var(--mocha-mousse) 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 3rem;
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            padding: 4rem 3rem;
+            max-width: 55%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            color: var(--dark-bg);
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-mid);
+            margin-bottom: 2rem;
+        }
+
+        /* Hero real image on right */
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 48%;
+            object-fit: cover;
+            opacity: 0.88;
+        }
+
+        .hero-image-overlay {
+            position: absolute;
+            right: 0; top: 0; bottom: 0;
+            width: 55%;
+            background: linear-gradient(to right, var(--mocha-pale) 0%, transparent 40%);
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero { min-height: 300px; }
+            .hero-content { max-width: 100%; padding: 2.5rem 1.5rem; }
+            .hero-image { display: none; }
+            .hero-image-overlay { display: none; }
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            background: var(--mocha-mousse);
+            color: var(--moonlit-grey);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        .btn:hover {
+            background: var(--mocha-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px var(--shadow-warm);
+            color: white;
+        }
+
+        .btn:active { transform: translateY(0); }
+
+        .btn-secondary {
+            background: var(--ethereal-blue);
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--ethereal-dark);
+            color: var(--dark-bg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--mocha-mousse);
+            border: 2px solid var(--mocha-mousse);
+        }
+
+        .btn-outline:hover {
+            background: var(--mocha-mousse);
+            color: var(--moonlit-grey);
+        }
+
+        .btn-small {
+            padding: 0.45rem 0.9rem;
+            font-size: 0.85rem;
+            border-radius: 6px;
+        }
+
+        /* ===== FEATURES STRIP ===== */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 600px) {
+            .features { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            /* Feature boxes: Mocha Mousse background */
+            background: var(--mocha-mousse);
+            border-radius: 14px;
+            transition: transform 0.25s;
+            border: 1px solid var(--mocha-dark);
+        }
+
+        .feature-box:hover { transform: translateY(-4px); }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 1rem;
+        }
+
+        .feature-box h3 {
+            color: var(--moonlit-grey);
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .feature-box p {
+            color: var(--mocha-pale);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* ===== PRODUCT GRID ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+        }
+
+        @media (min-width: 600px) {
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        /* ===== PRODUCT CARD ===== */
+        .product-card {
+            /* Cards: Mocha Mousse base with Moonlit Grey text */
+            background: var(--mocha-mousse);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px var(--shadow-warm);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--mocha-dark);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 36px rgba(44,32,26,0.18);
+        }
+
+        /*
+         * PRODUCT IMAGE PLACEHOLDER
+         * Each product has a real Unsplash photo linked below
+         * To swap: change the src in the JS products array -> image property
+         * Format: https://images.unsplash.com/photo-XXXX?w=600&q=80&fit=crop
+         */
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: var(--mocha-pale); /* fallback while image loads */
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-image-wrap {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--ethereal-blue);
+            color: var(--text-dark);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .product-info {
+            padding: 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--moonlit-grey);
+            margin-bottom: 0.3rem;
+        }
+
+        .product-description {
+            font-size: 0.85rem;
+            color: var(--mocha-pale);
+            margin-bottom: 0.75rem;
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--moonlit-grey);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-rating {
+            font-size: 0.8rem;
+            color: #e8c97e;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .stars { letter-spacing: 1px; }
+
+        .product-card .btn { width: 100%; }
+
+        /* ===== SECTION ARTICLES ===== */
+        article {
+            /* Articles: Mocha Mousse background with Moonlit Grey text */
+            background: var(--mocha-mousse);
+            border-radius: 14px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--mocha-dark);
+        }
+
+        article h2, article h3 { color: var(--moonlit-grey); }
+        article p { color: var(--mocha-pale); }
+
+        /* ===== CATEGORY FILTER ===== */
+        .category-filter {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: var(--mocha-pale);
+            color: var(--text-dark);
+            border: 2px solid var(--border-color);
+            padding: 0.45rem 1.1rem;
+            border-radius: 24px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--mocha-mousse);
+            color: var(--moonlit-grey);
+            border-color: var(--mocha-mousse);
+        }
+
+        /* ===== CART & CHECKOUT TABLES ===== */
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .cart-table th {
+            background: var(--mocha-mousse);
+            color: var(--moonlit-grey);
+            padding: 0.875rem 1rem;
+            text-align: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+        }
+
+        .cart-table td {
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            background: #ece6df;
+            vertical-align: middle;
+        }
+
+        .cart-table tr:hover td { background: var(--mocha-pale); }
+
+        /* Cart product thumb */
+        .cart-thumb {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+        }
+
+        .cart-item-name {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .quantity-control {
+            display: flex;
+            gap: 0.3rem;
+            align-items: center;
+        }
+
+        .quantity-control button {
+            width: 30px; height: 30px;
+            padding: 0;
+            font-size: 0.9rem;
+            border-radius: 6px;
+        }
+
+        .quantity-control input {
+            width: 52px;
+            text-align: center;
+            padding: 0.25rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== ORDER SUMMARY BOX ===== */
+        .order-summary {
+            background: var(--mocha-mousse);
+            padding: 2rem;
+            border-radius: 14px;
+            border: 1px solid var(--mocha-dark);
+        }
+
+        .order-summary h3 { color: var(--moonlit-grey); margin-bottom: 1.5rem; }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(242,240,234,0.2);
+            font-size: 0.95rem;
+            color: var(--moonlit-grey);
+        }
+
+        .summary-row.total {
+            border: none;
+            border-top: 2px solid var(--moonlit-grey);
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            color: var(--moonlit-grey);
+        }
+
+        /* ===== TWO-COL LAYOUT ===== */
+        .layout-two-col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .layout-two-col { grid-template-columns: 2fr 1fr; }
+        }
+
+        /* ===== FORMS ===== */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group { display: flex; flex-direction: column; }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            background: white;
+            transition: border-color 0.25s;
+            color: var(--text-dark);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--mocha-mousse);
+            box-shadow: 0 0 0 3px rgba(165,133,111,0.12);
+        }
+
+        .error-message { color: var(--error); font-size: 0.82rem; margin-top: 0.25rem; }
+
+        textarea { resize: vertical; min-height: 120px; }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+            align-items: center;
+        }
+
+        .breadcrumb a { color: var(--mocha-mousse); cursor: pointer; text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb span { color: #999; }
+
+        /* ===== CONTACT INFO ===== */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .contact-content { grid-template-columns: 1fr 1fr; }
+        }
+
+        .contact-info { display: flex; flex-direction: column; gap: 1.25rem; }
+
+        .contact-item {
+            background: var(--mocha-mousse);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--mocha-dark);
+        }
+
+        .contact-item h4 {
+            color: var(--moonlit-grey);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .contact-item p { color: var(--mocha-pale); margin: 0; font-size: 0.9rem; }
+
+        /* ===== ALERT STATES ===== */
+        .alert {
+            padding: 1.25rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-info {
+            background: #dff0f5;
+            color: #1b6477;
+            border-left: 4px solid var(--ethereal-blue);
+        }
+
+        .success-banner {
+            background: #e6f4ec;
+            color: #2d6b47;
+            border-left: 4px solid var(--success);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== ABOUT VALUES ===== */
+        .values-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (min-width: 600px) {
+            .values-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .value-card {
+            background: var(--mocha-dark);
+            border-radius: 12px;
+            padding: 1.75rem;
+            text-align: center;
+            border: 1px solid var(--mocha-light);
+        }
+
+        .value-icon {
+            width: 48px; height: 48px;
+            margin: 0 auto 1rem;
+        }
+
+        .value-card h3 { color: var(--moonlit-grey); font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .value-card p  { color: var(--mocha-pale); font-size: 0.88rem; margin: 0; }
+
+        /* ===== PRODUCT DETAIL ===== */
+        .detail-image-wrap {
+            border-radius: 14px;
+            overflow: hidden;
+            height: 420px;
+            background: var(--mocha-pale);
+        }
+
+        .detail-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark-bg);
+            color: var(--moonlit-grey);
+            padding: 3.5rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-inner { grid-template-columns: 2fr 1fr 1fr 1fr; }
+        }
+
+        .footer-section h4 {
+            color: var(--mocha-light);
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p { color: #a89a8f; font-size: 0.88rem; line-height: 1.7; }
+
+        .footer-section a {
+            display: block;
+            color: #a89a8f;
+            text-decoration: none;
+            margin-bottom: 0.6rem;
+            font-size: 0.88rem;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover { color: var(--ethereal-blue); }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(165,133,111,0.2);
+            text-align: center;
+            font-size: 0.82rem;
+            color: #7a6a62;
+        }
+
+        /* ===== UTILS ===== */
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 2rem; }
+        .mb-2 { margin-bottom: 2rem; }
+
+        /* ===== CONFIRMATION PAGE ===== */
+        .confirm-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* ===== LOADING ===== */
+        .loading {
+            width: 20px; height: 20px;
+            border: 3px solid var(--border-color);
+            border-radius: 50%;
+            border-top-color: var(--mocha-mousse);
+            animation: spin 0.8s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Page section headings */
+        .section-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-heading h2 { margin: 0; }
+
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <nav>
+        <!-- SVG Logo Mark — inline sofa silhouette, no emoji -->
+        <a class="logo" onclick="navigateTo('home')">
+            <svg class="logo-mark" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="52" height="52" rx="10" fill="#8a6a57"/>
+                <!-- sofa back -->
+                <rect x="6" y="14" width="40" height="9" rx="4.5" fill="#F2F0EA"/>
+                <!-- sofa seat -->
+                <rect x="4" y="22" width="44" height="11" rx="3" fill="#dedad2"/>
+                <!-- left arm -->
+                <rect x="4" y="18" width="7" height="16" rx="3.5" fill="#F2F0EA"/>
+                <!-- right arm -->
+                <rect x="41" y="18" width="7" height="16" rx="3.5" fill="#F2F0EA"/>
+                <!-- left leg -->
+                <rect x="10" y="33" width="5" height="7" rx="2" fill="#c4a48e"/>
+                <!-- right leg -->
+                <rect x="37" y="33" width="5" height="7" rx="2" fill="#c4a48e"/>
+            </svg>
+            Cozy Corner
+        </a>
+
+        <!-- Mobile hamburger -->
+        <div class="hamburger" onclick="toggleNav()" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </div>
+
+        <div class="nav-right" id="navLinks">
+            <a onclick="navigateTo('home'); closeNav()">Home</a>
+            <a onclick="navigateTo('shop'); closeNav()">Shop</a>
+            <a onclick="navigateTo('about'); closeNav()">About</a>
+            <a onclick="navigateTo('contact'); closeNav()">Contact</a>
+            <a class="cart-link" onclick="navigateTo('cart'); closeNav()">
+                <!-- Cart SVG icon -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+                Cart
+                <span class="cart-badge" id="cartBadge">0</span>
+            </a>
+        </div>
+    </nav>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main>
+
+    <!-- ===================== PAGE 1: HOME ===================== -->
+    <div id="home" class="page active">
+
+        <!-- Hero: Ethereal Blue + Mocha Mousse + Moonlit Grey gradient -->
+        <section class="hero">
+            <!--
+                HERO BACKGROUND IMAGE
+                To change: replace the src URL below with any furniture/interior photo
+                Current: living room interior (Unsplash — free to use)
+            -->
+            <img
+                class="hero-image"
+                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80&fit=crop"
+                alt="Cozy modern living room interior"
+                loading="eager"
+            >
+            <div class="hero-image-overlay"></div>
+            <div class="hero-content">
+                <h1>Furniture That Feels Like Home</h1>
+                <p>Discover premium handpicked furniture — crafted for comfort, built to last.</p>
+                <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                    <button onclick="navigateTo('shop')" class="btn">Explore Shop</button>
+                    <button onclick="navigateTo('about')" class="btn btn-outline">Our Story</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature strip -->
+        <section class="features">
+            <div class="feature-box">
+                <!-- Delivery truck SVG icon -->
+                <svg class="feature-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="52" height="52" rx="26" fill="rgba(242,240,234,0.15)"/>
+                    <path d="M8 34h4m28 0h4M8 20h28v14H8V20z" stroke="#F2F0EA" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M36 24l6 4v6h-6V24z" stroke="#F2F0EA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="14" cy="36" r="2.5" stroke="#F2F0EA" stroke-width="2"/>
+                    <circle cx="38" cy="36" r="2.5" stroke="#F2F0EA" stroke-width="2"/>
+                </svg>
+                <h3>Free Delivery</h3>
+                <p>On orders over PKR 5,000</p>
+            </div>
+            <div class="feature-box">
+                <!-- Shield SVG icon -->
+                <svg class="feature-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="52" height="52" rx="26" fill="rgba(242,240,234,0.15)"/>
+                    <path d="M26 10l14 5v10c0 8-14 17-14 17S12 33 12 25V15l14-5z" stroke="#F2F0EA" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M20 26l4 4 8-8" stroke="#A0D4E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h3>Quality Guarantee</h3>
+                <p>Premium materials &amp; craftsmanship</p>
+            </div>
+            <div class="feature-box">
+                <!-- Card SVG icon -->
+                <svg class="feature-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="52" height="52" rx="26" fill="rgba(242,240,234,0.15)"/>
+                    <rect x="10" y="16" width="32" height="20" rx="4" stroke="#F2F0EA" stroke-width="2.2"/>
+                    <line x1="10" y1="23" x2="42" y2="23" stroke="#F2F0EA" stroke-width="2.2"/>
+                    <rect x="14" y="28" width="8" height="3" rx="1.5" fill="#A0D4E0"/>
+                </svg>
+                <h3>Easy Payment</h3>
+                <p>Multiple payment options</p>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <div class="section-heading">
+            <h2>Featured Collections</h2>
+            <div class="section-line"></div>
+            <button class="btn btn-outline btn-small" onclick="navigateTo('shop')">View All</button>
+        </div>
+        <div class="products-grid" id="featuredProducts"></div>
+    </div>
+
+    <!-- ===================== PAGE 2: SHOP ===================== -->
+    <div id="shop" class="page">
+        <div class="breadcrumb">
+            <a onclick="navigateTo('home')">Home</a>
+            <span>›</span>
+            <span>Shop</span>
+        </div>
+
+        <div class="section-heading">
+            <h2>Our Products</h2>
+            <div class="section-line"></div>
+        </div>
+        <p style="margin-top:-1rem; margin-bottom:1.5rem;">Explore our curated collection of premium furniture</p>
+
+        <!-- Category filter buttons -->
+        <div class="category-filter" id="categoryFilter">
+            <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+            <button class="filter-btn" onclick="filterProducts('seating', this)">Seating</button>
+            <button class="filter-btn" onclick="filterProducts('tables', this)">Tables</button>
+            <button class="filter-btn" onclick="filterProducts('storage', this)">Storage</button>
+            <button class="filter-btn" onclick="filterProducts('bedroom', this)">Bedroom</button>
+            <button class="filter-btn" onclick="filterProducts('kitchen', this)">Kitchen</button>
+            <button class="filter-btn" onclick="filterProducts('office', this)">Office</button>
+        </div>
+
+        <div class="products-grid" id="shopProducts"></div>
+    </div>
+
+    <!-- ===================== PAGE 3: PRODUCT DETAIL ===================== -->
+    <div id="product-detail" class="page">
+        <div class="breadcrumb">
+            <a onclick="navigateTo('shop')">Shop</a>
+            <span>›</span>
+            <span id="detailBreadcrumb">Product</span>
+        </div>
+
+        <div class="layout-two-col">
+            <div>
+                <!--
+                    PRODUCT DETAIL IMAGE
+                    Image src is set dynamically via JS (viewProduct function)
+                    To change a specific product photo: edit the products array below, update 'image' URL
+                -->
+                <div class="detail-image-wrap">
+                    <img id="detailImage" src="" alt="Product" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+            </div>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <!-- ===================== PAGE 4: CART ===================== -->
+    <div id="cart" class="page">
+        <h1>Shopping Cart</h1>
+
+        <div id="emptyCart" class="alert alert-info" style="display:none;">
+            Your cart is empty. <a href="#" onclick="navigateTo('shop')" style="color:var(--mocha-mousse);font-weight:600;">Continue shopping</a>
+        </div>
+
+        <div id="cartContent">
+            <div style="overflow-x:auto;">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartItems"></tbody>
+                </table>
+            </div>
+
+            <div class="layout-two-col">
+                <div></div>
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row"><span>Subtotal:</span><span id="subtotal">PKR 0</span></div>
+                    <div class="summary-row"><span>Shipping:</span><span id="shipping">PKR 0</span></div>
+                    <div class="summary-row"><span>Tax (5%):</span><span id="tax">PKR 0</span></div>
+                    <div class="summary-row total"><span>Total:</span><span id="total">PKR 0</span></div>
+                    <button onclick="navigateTo('checkout')" class="btn" style="width:100%;margin-top:1rem;">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== PAGE 5: CHECKOUT ===================== -->
+    <div id="checkout" class="page">
+        <div class="breadcrumb">
+            <a onclick="navigateTo('cart')">Cart</a>
+            <span>›</span>
+            <span>Checkout</span>
+        </div>
+
+        <h1>Checkout</h1>
+
+        <div class="layout-two-col">
+            <form id="checkoutForm" onsubmit="submitCheckout(event)">
+                <h2>Billing Information</h2>
+
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" name="fullName" required placeholder="e.g. Ali Hassan">
+                    <span class="error-message" id="error-fullName"></span>
+                </div>
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" name="email" required placeholder="you@example.com">
+                    <span class="error-message" id="error-email"></span>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" name="phone" placeholder="+92 300 0000000" required>
+                    <span class="error-message" id="error-phone"></span>
+                </div>
+                <div class="form-group">
+                    <label>Street Address *</label>
+                    <input type="text" name="address" required>
+                    <span class="error-message" id="error-address"></span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                    <div class="form-group">
+                        <label>City *</label>
+                        <input type="text" name="city" required>
+                        <span class="error-message" id="error-city"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Postal Code *</label>
+                        <input type="text" name="postal" required>
+                        <span class="error-message" id="error-postal"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Special Instructions (Optional)</label>
+                    <textarea name="instructions" placeholder="Delivery notes, access instructions…"></textarea>
+                </div>
+
+                <h2 style="margin-top:1rem;">Payment Method</h2>
+                <div style="display:flex;flex-direction:column;gap:0.6rem;">
+                    <label style="font-weight:400;display:flex;align-items:center;gap:0.5rem;">
+                        <input type="radio" name="payment" value="card" checked> Credit / Debit Card
+                    </label>
+                    <label style="font-weight:400;display:flex;align-items:center;gap:0.5rem;">
+                        <input type="radio" name="payment" value="bank"> Bank Transfer
+                    </label>
+                    <label style="font-weight:400;display:flex;align-items:center;gap:0.5rem;">
+                        <input type="radio" name="payment" value="cod"> Cash on Delivery
+                    </label>
+                </div>
+
+                <button type="submit" class="btn" style="width:100%;padding:1rem;margin-top:1rem;">Place Order</button>
+            </form>
+
+            <div class="order-summary">
+                <h3>Your Order</h3>
+                <div id="checkoutSummary"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== PAGE 6: ABOUT ===================== -->
+    <div id="about" class="page">
+        <div class="breadcrumb">
+            <a onclick="navigateTo('home')">Home</a>
+            <span>›</span>
+            <span>About Us</span>
+        </div>
+
+        <h1>About Cozy Corner</h1>
+
+        <!--
+            ABOUT PAGE IMAGE
+            To change: replace src with any interior/workshop photo URL
+            Current: warm artisan woodworking workshop (Unsplash)
+        -->
+        <div style="border-radius:16px;overflow:hidden;height:320px;margin-bottom:2rem;">
+            <img
+                src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80&fit=crop"
+                alt="Cozy Corner furniture workshop"
+                style="width:100%;height:100%;object-fit:cover;"
+                loading="lazy"
+            >
+        </div>
+
+        <article>
+            <h2>Our Story</h2>
+            <p>Founded in 2020, Cozy Corner has been dedicated to bringing comfort and style into homes across Pakistan. We believe that everyone deserves a space that feels like home — a place where memories are made and comfort is paramount.</p>
+        </article>
+
+        <article>
+            <h2>Our Mission</h2>
+            <p>We curate the finest selection of furniture and home décor items, blending functionality with aesthetic appeal. Each piece in our collection is carefully chosen to ensure quality, durability, and timeless design.</p>
+        </article>
+
+        <article>
+            <h2>Why Choose Us?</h2>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:0.75rem;">
+                <li style="display:flex;gap:0.75rem;color:var(--mocha-pale);">
+                    <span style="color:var(--ethereal-blue);font-weight:700;">✓</span> Premium Quality: Only the best materials and craftsmanship
+                </li>
+                <li style="display:flex;gap:0.75rem;color:var(--mocha-pale);">
+                    <span style="color:var(--ethereal-blue);font-weight:700;">✓</span> Wide Selection: Curated collections for every style and budget
+                </li>
+                <li style="display:flex;gap:0.75rem;color:var(--mocha-pale);">
+                    <span style="color:var(--ethereal-blue);font-weight:700;">✓</span> Expert Service: Knowledgeable team ready to help
+                </li>
+                <li style="display:flex;gap:0.75rem;color:var(--mocha-pale);">
+                    <span style="color:var(--ethereal-blue);font-weight:700;">✓</span> Fast Delivery: Quick and safe shipping to your doorstep
+                </li>
+                <li style="display:flex;gap:0.75rem;color:var(--mocha-pale);">
+                    <span style="color:var(--ethereal-blue);font-weight:700;">✓</span> Customer Support: Available to answer all your questions
+                </li>
+            </ul>
+        </article>
+
+        <article>
+            <h2>Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <!-- Leaf/sustainability icon -->
+                    <svg class="value-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 6C14 6 8 16 8 24c0 12 16 18 16 18s16-6 16-18c0-8-6-18-16-18z" stroke="#A0D4E0" stroke-width="2" fill="none"/>
+                        <path d="M24 24v12M18 30l6-6 6 6" stroke="#A0D4E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3>Sustainability</h3>
+                    <p>Committed to eco-friendly practices and responsible sourcing</p>
+                </div>
+                <div class="value-card">
+                    <!-- Diamond quality icon -->
+                    <svg class="value-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 6l10 12H14L24 6z" stroke="#F2F0EA" stroke-width="2" fill="none"/>
+                        <path d="M14 18l10 24 10-24H14z" stroke="#F2F0EA" stroke-width="2" fill="none"/>
+                    </svg>
+                    <h3>Quality</h3>
+                    <p>Excellence in every product we curate and deliver</p>
+                </div>
+                <div class="value-card">
+                    <!-- Heart care icon -->
+                    <svg class="value-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 40S8 30 8 18a8 8 0 0116-2 8 8 0 0116 2c0 12-16 22-16 22z" stroke="#A0D4E0" stroke-width="2" fill="none"/>
+                    </svg>
+                    <h3>Care</h3>
+                    <p>Your satisfaction and comfort are our top priority</p>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <!-- ===================== PAGE 7: CONTACT ===================== -->
+    <div id="contact" class="page">
+        <div class="breadcrumb">
+            <a onclick="navigateTo('home')">Home</a>
+            <span>›</span>
+            <span>Contact Us</span>
+        </div>
+
+        <h1>Contact Us</h1>
+        <p>We would love to hear from you. Get in touch with any questions or feedback.</p>
+
+        <div class="contact-content">
+            <form onsubmit="submitContact(event)">
+                <h2>Send us a Message</h2>
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" name="contactName" required placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" name="contactEmail" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Subject *</label>
+                    <input type="text" name="subject" required placeholder="How can we help?">
+                </div>
+                <div class="form-group">
+                    <label>Message *</label>
+                    <textarea name="message" required placeholder="Tell us more…"></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>Address</h4>
+                    <p>Cozy Corner Store<br>F-7, Islamabad<br>Pakistan</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Phone</h4>
+                    <p>+92 300 1234567<br>+92 300 7654321<br>Mon–Fri: 10am – 6pm</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Email</h4>
+                    <p>info@cozycorner.pk<br>support@cozycorner.pk</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Store Hours</h4>
+                    <p>Mon–Sat: 9am – 8pm<br>Sunday: 11am – 6pm</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== PAGE 8: CONFIRMATION ===================== -->
+    <div id="confirmation" class="page text-center">
+        <div class="confirm-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+        </div>
+        <h1>Order Confirmed!</h1>
+        <p style="font-size:1.1rem;color:var(--success);margin-bottom:2rem;">Thank you for your purchase</p>
+
+        <article style="max-width:600px;margin:0 auto;">
+            <h2>Order Details</h2>
+            <div class="summary-row"><span>Order Number:</span><span id="orderNumber"></span></div>
+            <div class="summary-row"><span>Order Date:</span><span id="orderDate"></span></div>
+            <div class="summary-row"><span>Total Amount:</span><span id="orderTotal"></span></div>
+            <div class="summary-row"><span>Estimated Delivery:</span><span id="deliveryDate"></span></div>
+            <div class="alert alert-info" style="margin-top:1.5rem;">
+                A confirmation email has been sent to your registered address. You can track your order status anytime.
+            </div>
+            <button onclick="navigateTo('home')" class="btn" style="margin-top:1.5rem;">Continue Shopping</button>
+        </article>
+    </div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-section">
+            <!-- Footer logo -->
+            <a class="logo" onclick="navigateTo('home')" style="color:var(--mocha-light);cursor:pointer;display:flex;align-items:center;gap:0.5rem;">
+                <svg width="32" height="32" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="52" height="52" rx="10" fill="#8a6a57"/>
+                    <rect x="6" y="14" width="40" height="9" rx="4.5" fill="#F2F0EA"/>
+                    <rect x="4" y="22" width="44" height="11" rx="3" fill="#dedad2"/>
+                    <rect x="4" y="18" width="7" height="16" rx="3.5" fill="#F2F0EA"/>
+                    <rect x="41" y="18" width="7" height="16" rx="3.5" fill="#F2F0EA"/>
+                    <rect x="10" y="33" width="5" height="7" rx="2" fill="#c4a48e"/>
+                    <rect x="37" y="33" width="5" height="7" rx="2" fill="#c4a48e"/>
+                </svg>
+                Cozy Corner
+            </a>
+            <p style="margin-top:1rem;">Premium furniture for your cozy home. Crafted with care, delivered with love.</p>
+        </div>
+        <div class="footer-section">
+            <h4>Shop</h4>
+            <a onclick="filterProducts('seating');navigateTo('shop')">Seating</a>
+            <a onclick="filterProducts('tables');navigateTo('shop')">Tables</a>
+            <a onclick="filterProducts('storage');navigateTo('shop')">Storage</a>
+            <a onclick="filterProducts('bedroom');navigateTo('shop')">Bedroom</a>
+            <a onclick="filterProducts('kitchen');navigateTo('shop')">Kitchen</a>
+        </div>
+        <div class="footer-section">
+            <h4>Company</h4>
+            <a onclick="navigateTo('about')">About Us</a>
+            <a onclick="navigateTo('contact')">Contact</a>
+            <a href="#">Careers</a>
+            <a href="#">Press</a>
+        </div>
+        <div class="footer-section">
+            <h4>Support</h4>
+            <a href="#">FAQ</a>
+            <a href="#">Shipping Info</a>
+            <a href="#">Returns</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Cozy Corner. All rights reserved. | Islamabad, Pakistan
+    </div>
+</footer>
+
+<script>
+    /*
+     * ============================================================
+     * PRODUCT CATALOG
+     * Each product has a real 'image' URL from Unsplash (free)
+     *
+     * HOW TO CHANGE A PRODUCT IMAGE:
+     * 1. Find the product by name in the array below
+     * 2. Replace the 'image' URL with any image URL
+     * 3. Format: https://images.unsplash.com/photo-XXXX?w=600&q=80&fit=crop
+     *
+     * HOW TO ADD A NEW PRODUCT:
+     * 1. Copy an existing product object
+     * 2. Give it a new unique 'id'
+     * 3. Fill in name, category, image, price, description, details
+     * ============================================================
+     */
+    const products = [
+        // ---- SEATING ----
+        {
+            id: 1,
+            name: "Modern Sofa",
+            category: "seating",
+            /* IMAGE: Grey modern sofa in living room */
+            image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80&fit=crop",
+            price: 45000,
+            rating: 5,
+            reviews: 128,
+            badge: "Bestseller",
+            description: "Elegant modern sofa with premium fabric and deep cushions. Perfect for any living room.",
+            details: "Dimensions: 240cm × 90cm × 85cm\nMaterial: Premium Polyester & Hardwood Frame\nColor: Warm Grey\nWarranty: 3 Years"
+        },
+        {
+            id: 2,
+            name: "Recliner Chair",
+            category: "seating",
+            /* IMAGE: Brown leather recliner armchair */
+            image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80&fit=crop",
+            price: 22000,
+            rating: 5,
+            reviews: 112,
+            badge: "New",
+            description: "Luxury recliner chair with adjustable back and footrest for ultimate relaxation.",
+            details: "Material: Genuine Leather\nFeatures: Adjustable back, Electric footrest\nColor: Dark Brown\nWarranty: 3 Years"
+        },
+        {
+            id: 3,
+            name: "Velvet Accent Chair",
+            category: "seating",
+            /* IMAGE: Velvet lounge chair */
+            image: "https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=600&q=80&fit=crop",
+            price: 16500,
+            rating: 4,
+            reviews: 78,
+            badge: null,
+            description: "Plush velvet accent chair that adds a rich texture and warmth to any space.",
+            details: "Material: Velvet upholstery, Solid wood legs\nDimensions: 70cm × 75cm × 85cm\nColors: Teal, Mustard, Blush\nWarranty: 2 Years"
+        },
+        {
+            id: 4,
+            name: "Bar Stool Set (2pc)",
+            category: "seating",
+            /* IMAGE: Modern bar stools at kitchen counter */
+            image: "https://images.unsplash.com/photo-1551298370-9d3d53740c72?w=600&q=80&fit=crop",
+            price: 14000,
+            rating: 4,
+            reviews: 55,
+            badge: null,
+            description: "Stylish counter-height bar stools with footrest ring, sold as a pair. Ideal for kitchen islands.",
+            details: "Seat Height: 65cm\nMaterial: Metal frame, Faux leather seat\nAdjustable: Yes (swivel)\nWarranty: 1 Year"
+        },
+
+        // ---- TABLES ----
+        {
+            id: 5,
+            name: "Wooden Dining Table",
+            category: "tables",
+            /* IMAGE: Solid wood dining table */
+            image: "https://images.unsplash.com/photo-1617806118233-18e1de247200?w=600&q=80&fit=crop",
+            price: 35000,
+            rating: 5,
+            reviews: 94,
+            badge: "Popular",
+            description: "Classic solid wood dining table that seats 6 comfortably. Durable and timeless.",
+            details: "Dimensions: 180cm × 90cm × 75cm\nMaterial: Solid Walnut\nCapacity: 6 seats\nWarranty: 5 Years"
+        },
+        {
+            id: 6,
+            name: "Coffee Table",
+            category: "tables",
+            /* IMAGE: Glass top coffee table in living room */
+            image: "https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600&q=80&fit=crop",
+            price: 12000,
+            rating: 4,
+            reviews: 89,
+            badge: null,
+            description: "Contemporary coffee table with glass top and solid wooden base. Elegant centerpiece.",
+            details: "Dimensions: 120cm × 60cm × 45cm\nMaterial: Tempered Glass + Walnut Base\nWeight capacity: 50kg\nWarranty: 2 Years"
+        },
+        {
+            id: 7,
+            name: "Study / Office Desk",
+            category: "tables",
+            /* IMAGE: Wooden work desk with chair */
+            image: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80&fit=crop",
+            price: 18000,
+            rating: 4,
+            reviews: 63,
+            badge: null,
+            description: "Spacious study desk with multiple storage compartments, perfect for a home office.",
+            details: "Dimensions: 120cm × 60cm × 75cm\nMaterial: Particleboard with Laminate\nFeatures: 2 Drawers, 3 Shelves\nWarranty: 1 Year"
+        },
+        {
+            id: 8,
+            name: "Bedside Table",
+            category: "tables",
+            /* IMAGE: Minimalist wooden bedside nightstand */
+            image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80&fit=crop&crop=left",
+            price: 8000,
+            rating: 5,
+            reviews: 85,
+            badge: null,
+            description: "Compact bedside table with two drawer storage compartments. Clean minimalist design.",
+            details: "Dimensions: 50cm × 40cm × 65cm\nMaterial: Particleboard + Veneer\nFeatures: 2 Drawers\nWarranty: 1 Year"
+        },
+
+        // ---- STORAGE ----
+        {
+            id: 9,
+            name: "Book Shelf (5-Tier)",
+            category: "storage",
+            /* IMAGE: Wooden bookshelf full of books */
+            image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&fit=crop",
+            price: 15000,
+            rating: 4,
+            reviews: 71,
+            badge: null,
+            description: "5-tier solid wood bookshelf — perfect for displaying books, plants, and décor.",
+            details: "Dimensions: 80cm × 30cm × 180cm\nMaterial: Solid Wood\nCapacity: 100+ books\nWarranty: 2 Years"
+        },
+        {
+            id: 10,
+            name: "Wardrobe (3-Door)",
+            category: "storage",
+            /* IMAGE: White wooden wardrobe bedroom */
+            image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80&fit=crop",
+            price: 52000,
+            rating: 5,
+            reviews: 102,
+            badge: "Bestseller",
+            description: "Spacious 3-door wardrobe with hanging rail, shelves and drawers. Ample bedroom storage.",
+            details: "Dimensions: 180cm × 55cm × 210cm\nMaterial: Engineered Wood\nFeatures: Mirror panel, 2 drawers, hanging rail\nWarranty: 3 Years"
+        },
+        {
+            id: 11,
+            name: "TV Unit & Media Console",
+            category: "storage",
+            /* IMAGE: Modern floating TV unit */
+            image: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=600&q=80&fit=crop",
+            price: 24000,
+            rating: 4,
+            reviews: 66,
+            badge: null,
+            description: "Sleek media console with open shelving and cable management for a tidy living room.",
+            details: "Dimensions: 160cm × 40cm × 50cm\nMaterial: Particleboard + Oak Veneer\nFeatures: Cable slots, 2 cabinets\nWarranty: 2 Years"
+        },
+
+        // ---- BEDROOM ----
+        {
+            id: 12,
+            name: "Queen Bed Frame",
+            category: "bedroom",
+            /* IMAGE: Upholstered queen bed frame bedroom */
+            image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&q=80&fit=crop",
+            price: 28000,
+            rating: 4,
+            reviews: 76,
+            badge: null,
+            description: "Comfortable queen-size bed frame with upholstered headboard and under-bed storage.",
+            details: "Size: Queen (152cm × 203cm)\nMaterial: Engineered Wood + Fabric\nFeatures: Under-bed storage drawers\nWarranty: 2 Years"
+        },
+        {
+            id: 13,
+            name: "Dresser with Mirror",
+            category: "bedroom",
+            /* IMAGE: White dresser with mirror in bedroom */
+            image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&fit=crop",
+            price: 19500,
+            rating: 4,
+            reviews: 58,
+            badge: null,
+            description: "Elegant dresser with large mirror and 6 spacious drawers. A bedroom essential.",
+            details: "Dimensions: 100cm × 45cm × 155cm (with mirror)\nMaterial: Solid Rubber Wood\nFeatures: 6 drawers, detachable mirror\nWarranty: 2 Years"
+        },
+
+        // ---- KITCHEN ----
+        {
+            id: 14,
+            name: "Kitchen Island Cart",
+            category: "kitchen",
+            /* IMAGE: Wooden kitchen island on wheels */
+            image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80&fit=crop",
+            price: 21000,
+            rating: 5,
+            reviews: 83,
+            badge: "New",
+            description: "Versatile rolling kitchen island with butcher block top, storage shelves and drawers.",
+            details: "Dimensions: 90cm × 50cm × 90cm\nMaterial: Rubberwood top, Steel frame\nFeatures: Lockable casters, 2 shelves\nWarranty: 2 Years"
+        },
+        {
+            id: 15,
+            name: "Dining Chair Set (4pc)",
+            category: "kitchen",
+            /* IMAGE: Wooden dining chairs around table */
+            image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=80&fit=crop",
+            price: 28000,
+            rating: 4,
+            reviews: 97,
+            badge: "Popular",
+            description: "Set of 4 solid wood dining chairs with upholstered seats. Perfect dining companions.",
+            details: "Seat Height: 45cm\nMaterial: Beechwood frame, Fabric seat pad\nWeight capacity: 120kg each\nWarranty: 2 Years"
+        },
+        {
+            id: 16,
+            name: "Kitchen Shelf Rack",
+            category: "kitchen",
+            /* IMAGE: Metal wall-mounted kitchen shelf with spices */
+            image: "https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=600&q=80&fit=crop",
+            price: 6500,
+            rating: 4,
+            reviews: 44,
+            badge: null,
+            description: "Rust-resistant stainless steel 3-tier wall shelf rack. Maximise your kitchen storage.",
+            details: "Dimensions: 60cm × 25cm × 70cm\nMaterial: Stainless Steel\nFeatures: Hooks, towel rail\nWarranty: 1 Year"
+        },
+
+        // ---- OFFICE ----
+        {
+            id: 17,
+            name: "Ergonomic Office Chair",
+            category: "office",
+            /* IMAGE: Ergonomic mesh office chair */
+            image: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=600&q=80&fit=crop&crop=right",
+            price: 32000,
+            rating: 5,
+            reviews: 134,
+            badge: "Bestseller",
+            description: "Fully adjustable ergonomic office chair with lumbar support and breathable mesh back.",
+            details: "Adjustable: Seat height, armrests, lumbar\nMaterial: Mesh back, Foam seat\nMax Weight: 150kg\nWarranty: 3 Years"
+        },
+        {
+            id: 18,
+            name: "L-Shaped Corner Desk",
+            category: "office",
+            /* IMAGE: Large L-shaped office desk with monitors */
+            image: "https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=600&q=80&fit=crop",
+            price: 27500,
+            rating: 4,
+            reviews: 61,
+            badge: null,
+            description: "Spacious L-shaped corner desk ideal for dual monitor setups and multi-task workspaces.",
+            details: "Dimensions: 160cm × 120cm × 75cm\nMaterial: Laminated Particleboard\nFeatures: Cable management, modesty panel\nWarranty: 2 Years"
+        },
+        {
+            id: 19,
+            name: "Filing Cabinet (3-Drawer)",
+            category: "office",
+            /* IMAGE: Metal filing cabinet in office */
+            image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80&fit=crop",
+            price: 11000,
+            rating: 4,
+            reviews: 39,
+            badge: null,
+            description: "Lockable 3-drawer steel filing cabinet. Keep your documents organized and secure.",
+            details: "Dimensions: 40cm × 55cm × 100cm\nMaterial: Cold-rolled steel\nFeatures: Central lock, anti-tilt\nWarranty: 2 Years"
+        }
+    ];
+
+    // ===== CART STATE =====
+    let cart = JSON.parse(localStorage.getItem('cozycart')) || [];
+    let currentFilter = 'all';
+
+    // ===== NAVIGATION =====
+    function navigateTo(page) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(page).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (page === 'shop')     renderShopProducts();
+        if (page === 'home')     renderFeaturedProducts();
+        if (page === 'cart')     renderCart();
+        if (page === 'checkout') renderCheckoutSummary();
+    }
+
+    function toggleNav() {
+        document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    function closeNav() {
+        document.getElementById('navLinks').classList.remove('open');
+    }
+
+    // ===== CART UTILITIES =====
+    function updateCartBadge() {
+        const total = cart.reduce((s, i) => s + i.quantity, 0);
+        document.getElementById('cartBadge').textContent = total;
+    }
+
+    function saveCart() {
+        localStorage.setItem('cozycart', JSON.stringify(cart));
+        updateCartBadge();
+    }
+
+    function formatCurrency(n) {
+        return 'PKR ' + n.toLocaleString('en-PK');
+    }
+
+    function getCartTotal() {
+        return cart.reduce((s, i) => s + (i.price * i.quantity), 0);
+    }
+
+    // ===== STAR RATING HELPER =====
+    function renderStars(rating) {
+        return '★'.repeat(rating) + '☆'.repeat(5 - rating);
+    }
+
+    // ===== RENDER PRODUCT CARD =====
+    function renderProductCard(product) {
+        const badge = product.badge
+            ? `<div class="product-badge">${product.badge}</div>`
+            : '';
+        return `
+            <div class="product-card" onclick="viewProduct(${product.id})">
+                <div class="product-image-wrap">
+                    <!--
+                        PRODUCT CARD IMAGE for: ${product.name}
+                        Change: find this product's 'image' key in the products array above
+                        and replace its Unsplash URL
+                    -->
+                    <img
+                        class="product-image"
+                        src="${product.image}"
+                        alt="${product.name}"
+                        loading="lazy"
+                        onerror="this.src='https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80&fit=crop'"
+                    >
+                    ${badge}
+                </div>
+                <div class="product-info">
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-description">${product.description}</div>
+                    <div class="product-price">${formatCurrency(product.price)}</div>
+                    <div class="product-rating">
+                        <span class="stars">${renderStars(product.rating)}</span>
+                        <span style="color:var(--mocha-pale);font-size:0.78rem;">(${product.reviews})</span>
+                    </div>
+                    <button class="btn btn-small" onclick="addToCart(${product.id}); event.stopPropagation();">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    // ===== RENDER HOME FEATURED =====
+    function renderFeaturedProducts() {
+        const featured = products.filter(p => p.badge).slice(0, 4);
+        document.getElementById('featuredProducts').innerHTML =
+            featured.map(renderProductCard).join('');
+    }
+
+    // ===== RENDER SHOP WITH FILTER =====
+    function renderShopProducts() {
+        const filtered = currentFilter === 'all'
+            ? products
+            : products.filter(p => p.category === currentFilter);
+        document.getElementById('shopProducts').innerHTML =
+            filtered.map(renderProductCard).join('');
+    }
+
+    function filterProducts(cat, btnEl) {
+        currentFilter = cat || 'all';
+        // Update button active state
+        if (btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+        }
+        renderShopProducts();
+    }
+
+    // ===== VIEW PRODUCT DETAIL =====
+    function viewProduct(productId) {
+        const p = products.find(pr => pr.id === productId);
+        if (!p) return;
+
+        document.getElementById('detailBreadcrumb').textContent = p.name;
+
+        /*
+         * DETAIL PAGE IMAGE for the selected product
+         * Image comes from the same 'image' URL in the products array
+         * To change: update that product's 'image' URL above
+         */
+        const detailImg = document.getElementById('detailImage');
+        detailImg.src = p.image;
+        detailImg.alt = p.name;
+
+        const cartItem = cart.find(i => i.id === productId);
+        const cartMsg = cartItem
+            ? `<p style="margin-top:1rem;color:var(--success);font-weight:600;">
+                 ✓ ${cartItem.quantity} already in your cart
+               </p>`
+            : '';
+
+        document.getElementById('detailContent').innerHTML = `
+            <h1 style="margin-bottom:0.5rem;">${p.name}</h1>
+            <div class="product-rating" style="font-size:1.2rem;margin-bottom:0.75rem;">
+                <span class="stars">${renderStars(p.rating)}</span>
+                <span style="color:#888;font-size:0.9rem;">${p.reviews} reviews</span>
+            </div>
+            <div class="product-price" style="font-size:2rem;margin-bottom:1rem;">${formatCurrency(p.price)}</div>
+            <p style="color:var(--text-mid);">${p.description}</p>
+
+            <h3 style="margin-top:1.5rem;margin-bottom:0.75rem;">Specifications</h3>
+            <pre style="white-space:pre-line;font-family:'DM Sans',sans-serif;font-size:0.9rem;
+                background:#ece6df;padding:1rem;border-radius:8px;color:var(--text-mid);
+                line-height:1.8;border:1px solid var(--border-color);">${p.details}</pre>
+
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.75rem;">
+                <button onclick="addToCart(${p.id})" class="btn">Add to Cart</button>
+                <button onclick="navigateTo('shop')" class="btn btn-secondary">Back to Shop</button>
+            </div>
+            ${cartMsg}
+        `;
+
+        navigateTo('product-detail');
+    }
+
+    // ===== CART FUNCTIONS =====
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        const existing = cart.find(i => i.id === productId);
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({
+                id: productId,
+                name: product.name,
+                price: product.price,
+                quantity: 1,
+                image: product.image
+            });
+        }
+
+        saveCart();
+        // Subtle notification instead of disruptive alert
+        showToast(`${product.name} added to cart`);
+    }
+
+    function removeFromCart(productId) {
+        cart = cart.filter(i => i.id !== productId);
+        saveCart();
+        renderCart();
+    }
+
+    function updateQuantity(productId, quantity) {
+        quantity = parseInt(quantity);
+        if (quantity <= 0) {
+            removeFromCart(productId);
+        } else {
+            const item = cart.find(i => i.id === productId);
+            if (item) { item.quantity = quantity; saveCart(); renderCart(); }
+        }
+    }
+
+    // ===== TOAST NOTIFICATION =====
+    function showToast(message) {
+        let toast = document.getElementById('toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'toast';
+            toast.style.cssText = `
+                position:fixed;bottom:2rem;right:2rem;z-index:9999;
+                background:var(--mocha-mousse);color:var(--moonlit-grey);
+                padding:0.85rem 1.5rem;border-radius:10px;font-size:0.92rem;
+                box-shadow:0 6px 24px rgba(44,32,26,0.25);
+                transform:translateY(100px);opacity:0;
+                transition:all 0.3s ease;font-family:'DM Sans',sans-serif;
+                max-width:280px;
+            `;
+            document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.style.transform = 'translateY(0)';
+        toast.style.opacity = '1';
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => {
+            toast.style.transform = 'translateY(100px)';
+            toast.style.opacity = '0';
+        }, 2500);
+    }
+
+    // ===== RENDER CART =====
+    function renderCart() {
+        const cartContent = document.getElementById('cartContent');
+        const emptyCart   = document.getElementById('emptyCart');
+
+        if (cart.length === 0) {
+            cartContent.style.display = 'none';
+            emptyCart.style.display   = 'block';
+            return;
+        }
+
+        cartContent.style.display = 'block';
+        emptyCart.style.display   = 'none';
+
+        const rows = cart.map(item => `
+            <tr>
+                <td>
+                    <div class="cart-item-name">
+                        <!--
+                            CART THUMBNAIL IMAGE
+                            Uses same product image URL from the products array
+                        -->
+                        <img class="cart-thumb" src="${item.image}" alt="${item.name}"
+                            onerror="this.src='https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=120&q=60&fit=crop'">
+                        <span style="font-weight:500;">${item.name}</span>
+                    </div>
+                </td>
+                <td>${formatCurrency(item.price)}</td>
+                <td>
+                    <div class="quantity-control">
+                        <button class="btn-small" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">−</button>
+                        <input type="number" value="${item.quantity}" min="1"
+                            onchange="updateQuantity(${item.id}, this.value)">
+                        <button class="btn-small" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                    </div>
+                </td>
+                <td style="font-weight:600;">${formatCurrency(item.price * item.quantity)}</td>
+                <td>
+                    <button class="btn-small" style="background:var(--error);"
+                        onclick="removeFromCart(${item.id})">Remove</button>
+                </td>
+            </tr>
+        `).join('');
+
+        document.getElementById('cartItems').innerHTML = rows;
+
+        const subtotal = getCartTotal();
+        const shipping = subtotal >= 5000 ? 0 : 500;
+        const tax      = Math.round(subtotal * 0.05);
+        const total    = subtotal + shipping + tax;
+
+        document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+        document.getElementById('shipping').textContent = shipping === 0 ? 'FREE' : formatCurrency(shipping);
+        document.getElementById('tax').textContent      = formatCurrency(tax);
+        document.getElementById('total').textContent    = formatCurrency(total);
+    }
+
+    // ===== RENDER CHECKOUT SUMMARY =====
+    function renderCheckoutSummary() {
+        const subtotal = getCartTotal();
+        const shipping = subtotal >= 5000 ? 0 : 500;
+        const tax      = Math.round(subtotal * 0.05);
+        const total    = subtotal + shipping + tax;
+
+        const itemRows = cart.map(item => `
+            <div class="summary-row">
+                <span>${item.name} × ${item.quantity}</span>
+                <span>${formatCurrency(item.price * item.quantity)}</span>
+            </div>
+        `).join('');
+
+        document.getElementById('checkoutSummary').innerHTML = `
+            ${itemRows}
+            <div style="border-bottom:1px solid rgba(242,240,234,0.2);margin:0.5rem 0;"></div>
+            <div class="summary-row"><span>Subtotal:</span><span>${formatCurrency(subtotal)}</span></div>
+            <div class="summary-row"><span>Shipping:</span><span>${shipping === 0 ? 'FREE' : formatCurrency(shipping)}</span></div>
+            <div class="summary-row"><span>Tax (5%):</span><span>${formatCurrency(tax)}</span></div>
+            <div class="summary-row total"><span>Total:</span><span>${formatCurrency(total)}</span></div>
+        `;
+    }
+
+    // ===== FORM VALIDATION =====
+    function validateCheckoutForm(form) {
+        let valid = true;
+        ['fullName','email','phone','address','city','postal'].forEach(field => {
+            const input = form.querySelector(`[name="${field}"]`);
+            const err   = document.getElementById(`error-${field}`);
+            err.textContent = '';
+            if (!input.value.trim()) {
+                err.textContent = 'This field is required.';
+                valid = false;
+            } else if (field === 'email' && !input.value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                err.textContent = 'Please enter a valid email address.';
+                valid = false;
+            } else if (field === 'phone' && input.value.replace(/\D/g,'').length < 10) {
+                err.textContent = 'Please enter a valid phone number.';
+                valid = false;
+            }
+        });
+        return valid;
+    }
+
+    // ===== SUBMIT CHECKOUT =====
+    function submitCheckout(event) {
+        event.preventDefault();
+        if (!validateCheckoutForm(event.target)) return;
+
+        const subtotal     = getCartTotal();
+        const shipping     = subtotal >= 5000 ? 0 : 500;
+        const tax          = Math.round(subtotal * 0.05);
+        const total        = subtotal + shipping + tax;
+        const orderNumber  = 'CC' + Date.now();
+        const orderDate    = new Date().toLocaleDateString('en-PK');
+        const deliveryDate = new Date(Date.now() + 7 * 86400000).toLocaleDateString('en-PK');
+
+        cart = [];
+        saveCart();
+
+        document.getElementById('orderNumber').textContent  = orderNumber;
+        document.getElementById('orderDate').textContent    = orderDate;
+        document.getElementById('deliveryDate').textContent = deliveryDate;
+        document.getElementById('orderTotal').textContent   = formatCurrency(total);
+
+        navigateTo('confirmation');
+    }
+
+    // ===== SUBMIT CONTACT =====
+    function submitContact(event) {
+        event.preventDefault();
+        showToast('Message sent! We will get back to you soon.');
+        event.target.reset();
+    }
+
+    // ===== INIT =====
+    document.addEventListener('DOMContentLoaded', function () {
+        updateCartBadge();
+        renderFeaturedProducts();
+    });
+</script>
+</body>
+</html>
